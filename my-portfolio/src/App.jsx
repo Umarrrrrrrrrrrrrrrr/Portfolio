@@ -44,6 +44,12 @@ const stats = [
 function App() {
   return (
     <main className="portfolio-shell">
+      <div className="cloudscape" aria-hidden="true">
+        <div className="cloud cloud-back" />
+        <div className="cloud cloud-mid" />
+        <div className="cloud cloud-front" />
+      </div>
+
       <nav className="top-nav" aria-label="Primary navigation">
         <a className="brand" href="#home">
           <span className="brand-mark">&lt;/&gt;</span>

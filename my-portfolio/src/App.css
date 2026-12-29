@@ -1,4 +1,5 @@
 .portfolio-shell {
+  position: relative;
   --page-bg:
     radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.04), transparent 28rem),
     linear-gradient(180deg, #1a1d22 0%, #181b20 58%, #171a1f 100%);
@@ -21,6 +22,78 @@
   transition:
     color 220ms ease,
     background 220ms ease;
+}
+
+.cloudscape {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 72% 28%, rgba(255, 183, 170, 0.12), transparent 24rem),
+    linear-gradient(180deg, rgba(19, 21, 38, 0.1), rgba(15, 17, 27, 0.34));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+
+.cloud {
+  position: absolute;
+  width: min(78vw, 1120px);
+  height: min(58vw, 760px);
+  background: url('/sunset-cumulus-cloudscape.png') center / contain no-repeat;
+  filter:
+    saturate(0.9)
+    contrast(1.08)
+    drop-shadow(0 26px 34px rgba(4, 6, 18, 0.32));
+  mix-blend-mode: screen;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.cloud-back {
+  top: 2%;
+  right: -26%;
+  opacity: 0.48;
+  transform: scale(0.82);
+  animation: cloud-back-drift 42s ease-in-out infinite alternate;
+}
+
+.cloud-mid {
+  top: 12%;
+  left: -30%;
+  opacity: 0.72;
+  transform: scale(1);
+  animation: cloud-mid-drift 34s ease-in-out infinite alternate;
+}
+
+.cloud-front {
+  right: -38%;
+  bottom: -16%;
+  width: min(96vw, 1380px);
+  height: min(66vw, 900px);
+  opacity: 0.38;
+  filter:
+    saturate(0.78)
+    contrast(1.12)
+    blur(1.2px)
+    drop-shadow(0 30px 38px rgba(4, 6, 18, 0.42));
+  animation: cloud-front-drift 38s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-back-drift {
+  0% { transform: translate3d(2%, 0, 0) scale(0.82) rotate(-1deg); }
+  100% { transform: translate3d(-14%, 3%, 0) scale(0.88) rotate(1deg); }
+}
+
+@keyframes cloud-mid-drift {
+  0% { transform: translate3d(-2%, 0, 0) scale(1) rotate(0deg); }
+  100% { transform: translate3d(18%, -2%, 0) scale(1.04) rotate(1deg); }
+}
+
+@keyframes cloud-front-drift {
+  0% { transform: translate3d(4%, 2%, 0) scale(1.02); }
+  100% { transform: translate3d(-13%, -3%, 0) scale(1.07); }
 }
 
 .top-nav {
@@ -99,6 +172,7 @@
 
 .hero {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(420px, 0.94fr) minmax(330px, 0.6fr);
   align-items: center;
@@ -425,6 +499,13 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cloud-back,
+  .cloud-mid,
+  .cloud-front,
+  .cloud {
+    animation: none;
+  }
+
   .about-cube {
     animation: none;
     transform: rotateX(-16deg) rotateY(32deg) rotateZ(2deg);
@@ -463,6 +544,8 @@ h3 {
 }
 
 .stats-strip {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
@@ -495,6 +578,8 @@ h3 {
 
 .section,
 .contact-section {
+  position: relative;
+  z-index: 1;
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
   padding: 96px 0;
