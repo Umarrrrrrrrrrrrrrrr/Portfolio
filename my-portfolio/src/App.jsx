@@ -155,6 +155,24 @@ function App() {
             I&apos;m a web developer who enjoys building modern, responsive, and
             user-friendly web experiences.
           </p>
+          <div className="portrait-stage">
+            <div className="portrait-shadow" aria-hidden="true" />
+            <div className="speaker-visualizer">
+              <span className="speaker-ring speaker-ring-one" aria-hidden="true" />
+              <span className="speaker-ring speaker-ring-two" aria-hidden="true" />
+              <span className="speaker-ring speaker-ring-three" aria-hidden="true" />
+              <img
+                className="speaker-platform"
+                src="/neon-cyberpunk-speaker-visualizer.png"
+                alt="Neon cyberpunk speaker visualizer"
+              />
+            </div>
+            <img
+              className="about-portrait"
+              src="/blue-galaxy-tattooed-portrait.png"
+              alt="Blue galaxy tattooed portrait"
+            />
+          </div>
         </div>
         <div className="about-content">
           <p>

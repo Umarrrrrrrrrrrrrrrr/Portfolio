@@ -502,6 +502,13 @@ h3 {
     animation: none;
   }
 
+  .about-portrait,
+  .portrait-shadow,
+  .speaker-platform,
+  .speaker-ring {
+    animation: none;
+  }
+
   .about-cube {
     animation: none;
     transform: rotateX(-16deg) rotateY(32deg) rotateZ(2deg);
@@ -602,6 +609,193 @@ h3 {
 .about-heading p:not(.eyebrow) {
   margin: 22px 0 0;
   font-size: 1.1rem;
+}
+
+.about-portrait {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  margin: 34px auto 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  box-shadow: none;
+  transform-origin: center bottom;
+  animation: portrait-vibration-float 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.portrait-stage {
+  position: relative;
+  width: min(100%, 420px);
+  height: 520px;
+  margin-top: 34px;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.portrait-stage::after {
+  position: absolute;
+  right: -10%;
+  bottom: -18px;
+  left: -10%;
+  z-index: 5;
+  height: 88px;
+  content: '';
+  background: linear-gradient(to bottom, transparent 0%, rgba(26, 29, 34, 0.62) 44%, #1a1d22 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  pointer-events: none;
+}
+
+.portrait-stage .about-portrait {
+  position: absolute;
+  z-index: 3;
+  top: -20px;
+  left: 50%;
+  width: 96%;
+  height: 440px;
+  margin: 0;
+  object-fit: cover;
+  object-position: center top;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgba(0, 0, 0, 0.94) 74%, rgba(0, 0, 0, 0.52) 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgba(0, 0, 0, 0.94) 74%, rgba(0, 0, 0, 0.52) 86%, transparent 100%);
+}
+
+.speaker-platform {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter:
+    saturate(1.12)
+    contrast(1.08)
+    drop-shadow(0 28px 32px rgba(13, 110, 253, 0.28));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.12) 8%, rgba(0, 0, 0, 0.72) 24%, #000 42%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.12) 8%, rgba(0, 0, 0, 0.72) 24%, #000 42%, #000 100%);
+  transform: translateZ(18px) rotateX(4deg);
+  transform-origin: center bottom;
+  animation: speaker-levitate 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.speaker-visualizer {
+  position: absolute;
+  z-index: 4;
+  right: -120px;
+  bottom: -54px;
+  left: -70px;
+  height: 210px;
+  perspective: 700px;
+  transform-style: preserve-3d;
+  transition: transform 220ms ease;
+}
+
+.portrait-stage:hover .speaker-visualizer {
+  transform: translateY(-8px) rotateX(5deg) rotateZ(-1deg) scale(1.03);
+}
+
+.speaker-ring {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 18%;
+  width: 112px;
+  height: 112px;
+  border: 2px solid rgba(80, 217, 255, 0.58);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, 50%) scale(0.35);
+  box-shadow:
+    0 0 18px rgba(80, 217, 255, 0.46),
+    inset 0 0 18px rgba(255, 52, 219, 0.32);
+  animation: speaker-pulse 3.2s ease-out infinite;
+  pointer-events: none;
+}
+
+.speaker-ring-two {
+  border-color: rgba(255, 52, 219, 0.52);
+  animation-delay: 1.05s;
+}
+
+.speaker-ring-three {
+  border-color: rgba(119, 137, 255, 0.5);
+  animation-delay: 2.1s;
+}
+
+@keyframes speaker-pulse {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, 50%) scale(0.35);
+  }
+  72% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 50%) scale(2.6);
+  }
+}
+
+.portrait-shadow {
+  position: absolute;
+  right: 10%;
+  bottom: -4%;
+  left: 10%;
+  z-index: 1;
+  height: 7%;
+  border-radius: 50%;
+  background: rgba(13, 110, 253, 0.28);
+  filter: blur(16px);
+  transform: scaleX(0.88);
+  animation: portrait-shadow-pulse 3.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes portrait-vibration-float {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) rotateX(0deg) rotateZ(0deg);
+  }
+  18% {
+    transform: translate3d(calc(-50% - 1px), -8px, 8px) rotateX(1deg) rotateZ(-0.25deg);
+  }
+  36% {
+    transform: translate3d(calc(-50% + 1px), -13px, 14px) rotateX(-0.6deg) rotateZ(0.18deg);
+  }
+  54% {
+    transform: translate3d(calc(-50% - 1px), -8px, 9px) rotateX(0.8deg) rotateZ(-0.12deg);
+  }
+  72% {
+    transform: translate3d(calc(-50% + 1px), -4px, 4px) rotateX(-0.4deg) rotateZ(0.2deg);
+  }
+  86% {
+    transform: translate3d(-50%, -9px, 10px) rotateX(0.5deg) rotateZ(0deg);
+  }
+}
+
+@keyframes speaker-levitate {
+  0%, 100% {
+    transform: translate3d(0, 2px, -30px) rotateX(4deg) rotateZ(-0.25deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, -18px) rotateX(2deg) rotateZ(0.25deg);
+  }
+}
+
+@keyframes portrait-shadow-pulse {
+  0%, 100% {
+    opacity: 0.58;
+    transform: scaleX(0.88) scaleY(0.8);
+  }
+  36%, 86% {
+    opacity: 0.28;
+    transform: scaleX(0.68) scaleY(0.62);
+  }
 }
 
 .about-content {
