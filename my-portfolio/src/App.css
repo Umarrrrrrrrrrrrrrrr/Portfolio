@@ -1,8 +1,6 @@
 .portfolio-shell {
   position: relative;
-  --page-bg:
-    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.04), transparent 28rem),
-    linear-gradient(180deg, #1a1d22 0%, #181b20 58%, #171a1f 100%);
+  --page-bg: #1a1d22;
   --text: #f3f4f8;
   --heading: #ffffff;
   --muted: #b7bbc4;
@@ -30,11 +28,7 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 72% 28%, rgba(255, 183, 170, 0.12), transparent 24rem),
-    linear-gradient(180deg, rgba(19, 21, 38, 0.1), rgba(15, 17, 27, 0.34));
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  background: transparent;
 }
 
 .cloud {
