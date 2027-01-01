@@ -16,11 +16,12 @@ const projects = [
     stack: ['React', 'Charts', 'REST API'],
   },
   {
-    title: 'Service Booking',
-    type: 'Product flow',
+    title: 'Notes and recited things',
+    type: 'Note app',
     description:
-      'A smooth appointment booking experience with service filters, time selection, and confirmation states.',
-    stack: ['JavaScript', 'CSS', 'Firebase'],
+      '',
+    stack: [],
+    image: '/bioluminescent-neon-neuron.png',
   },
 ]
 
@@ -150,7 +151,7 @@ function App() {
       <section className="section about-section" id="about">
         <div className="about-heading">
           <p className="eyebrow">About</p>
-          <h2>Hi, I&apos;m Umar Abdulla Ansari.</h2>
+          <h2>Hi, I&apos;m Umar Abdulla Ansari</h2>
           <p>
             I&apos;m a web developer who enjoys building modern, responsive, and
             user-friendly web experiences.
@@ -222,7 +223,17 @@ function App() {
 
         <div className="project-grid">
           {projects.map((project) => (
-            <article className="project-card" key={project.title}>
+            <article
+              className={`project-card${project.image ? ' has-project-cover' : ''}`}
+              key={`${project.title}-${project.type}`}
+            >
+              {project.image && (
+                <img
+                  className="project-cover"
+                  src={project.image}
+                  alt="Bioluminescent neon neuron"
+                />
+              )}
               <div>
                 <span>{project.type}</span>
                 <h3>{project.title}</h3>
