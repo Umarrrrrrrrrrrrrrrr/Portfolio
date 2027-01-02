@@ -22,6 +22,107 @@
     background 220ms ease;
 }
 
+.project-page {
+  --text: #f3f4f8;
+  --heading: #ffffff;
+  --accent: #0d6efd;
+  --accent-contrast: #ffffff;
+  min-height: 100vh;
+  color: var(--text);
+  background: #1a1d22;
+}
+
+.project-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 10px clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(23, 26, 31, 0.96);
+  backdrop-filter: blur(16px);
+}
+
+.project-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 220px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  color: #f3f4f8;
+  background: #1a1d22;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0d6efd;
+  box-shadow: 0 0 12px rgba(13, 110, 253, 0.8);
+}
+
+.new-tab-button,
+.close-project-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  margin-left: 8px;
+  border-radius: 50%;
+  color: #b7bbc4;
+  font-size: 1.25rem;
+}
+
+.new-tab-button:hover,
+.close-project-button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.close-project-button {
+  margin-left: auto;
+}
+
+.project-page-content {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(280px, 1fr);
+  gap: clamp(28px, 6vw, 72px);
+  align-items: center;
+  width: min(1180px, calc(100% - 32px));
+  min-height: calc(100vh - 64px);
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.project-page-image {
+  width: 100%;
+  max-height: 650px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.36);
+}
+
+.project-page-copy h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  margin-bottom: 24px;
+}
+
+.project-page-copy p:not(.eyebrow) {
+  max-width: 620px;
+  margin-bottom: 32px;
+  color: #b7bbc4;
+  line-height: 1.7;
+}
+
 .cloudscape {
   position: fixed;
   inset: 0;
@@ -505,7 +606,9 @@ h3 {
   .about-portrait,
   .portrait-shadow,
   .speaker-platform,
-  .speaker-ring {
+  .speaker-ring,
+  .code-hologram,
+  .code-hologram span {
     animation: none;
   }
 
@@ -623,7 +726,7 @@ h3 {
   background: transparent;
   box-shadow: none;
   transform-origin: center bottom;
-  animation: portrait-vibration-float 3.8s ease-in-out infinite;
+  animation: portrait-vibration-float 5.6s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -634,6 +737,239 @@ h3 {
   margin-top: 34px;
   perspective: 900px;
   transform-style: preserve-3d;
+  --portrait-x: 0px;
+  --portrait-y: 0px;
+  --portrait-tilt-x: 0deg;
+  --portrait-tilt-y: 0deg;
+}
+
+.code-hologram {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  animation: code-hologram-orbit 18s ease-in-out infinite;
+}
+
+.code-hologram {
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 28%,
+      #000 38%,
+      #000 78%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      #000 0%,
+      #000 12%,
+      transparent 28%,
+      transparent 72%,
+      #000 88%,
+      #000 100%
+    );
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 28%,
+      #000 38%,
+      #000 78%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      #000 0%,
+      #000 12%,
+      transparent 28%,
+      transparent 72%,
+      #000 88%,
+      #000 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.code-hologram::before,
+.code-hologram::after {
+  position: absolute;
+  content: '';
+  border: 1px solid rgba(80, 217, 255, 0.12);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 8px rgba(80, 217, 255, 0.18));
+}
+
+.code-hologram::before {
+  top: 18%;
+  left: 8%;
+  width: 84%;
+  height: 58%;
+  transform: rotateX(68deg) rotateZ(-8deg);
+}
+
+.code-hologram::after {
+  top: 28%;
+  left: 18%;
+  width: 64%;
+  height: 44%;
+  transform: rotateX(68deg) rotateZ(12deg);
+}
+
+.code-hologram span {
+  position: absolute;
+  display: grid;
+  min-width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(80, 217, 255, 0.34);
+  border-radius: 8px;
+  background: rgba(10, 18, 32, 0.78);
+  box-shadow:
+    0 0 16px rgba(80, 217, 255, 0.16),
+    inset 0 0 12px rgba(13, 110, 253, 0.12);
+  color: #86dcff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(6px);
+}
+
+.code-hologram span:nth-child(1) {
+  top: 12%;
+  left: -2%;
+  animation: code-chip-one 5.2s ease-in-out infinite;
+}
+
+.code-hologram span:nth-child(2) {
+  top: 24%;
+  right: -4%;
+  animation: code-chip-two 6.4s ease-in-out infinite;
+}
+
+.code-hologram span:nth-child(3) {
+  top: 47%;
+  left: -8%;
+  animation: code-chip-three 4.8s ease-in-out infinite;
+}
+
+.code-hologram span:nth-child(4) {
+  right: -6%;
+  bottom: 32%;
+  animation: code-chip-four 5.8s ease-in-out infinite;
+}
+
+.code-hologram span:nth-child(5) {
+  right: 8%;
+  bottom: 8%;
+  animation: code-chip-five 6.2s ease-in-out infinite;
+}
+
+.code-hologram span:nth-child(n + 6) {
+  min-width: 36px;
+  height: 34px;
+  font-size: 0.58rem;
+  opacity: 0.88;
+}
+
+.code-hologram span:nth-child(6) {
+  top: 7%;
+  left: 32%;
+  animation: code-chip-two 5.8s ease-in-out infinite reverse;
+}
+
+.code-hologram span:nth-child(7) {
+  top: 18%;
+  left: 55%;
+  animation: code-chip-four 6.6s ease-in-out infinite;
+}
+
+.code-hologram span:nth-child(8) {
+  top: 35%;
+  right: 1%;
+  animation: code-chip-one 5.4s ease-in-out infinite reverse;
+}
+
+.code-hologram span:nth-child(9) {
+  top: 39%;
+  left: 4%;
+  animation: code-chip-five 7.1s ease-in-out infinite;
+}
+
+.code-hologram span:nth-child(10) {
+  top: 56%;
+  left: 22%;
+  animation: code-chip-three 5.6s ease-in-out infinite reverse;
+}
+
+.code-hologram span:nth-child(11) {
+  top: 62%;
+  right: 5%;
+  animation: code-chip-two 6.8s ease-in-out infinite;
+}
+
+.code-hologram span:nth-child(12) {
+  top: 71%;
+  left: 4%;
+  animation: code-chip-four 4.9s ease-in-out infinite reverse;
+}
+
+.code-hologram span:nth-child(13) {
+  top: 31%;
+  left: 18%;
+  animation: code-chip-five 6.1s ease-in-out infinite reverse;
+}
+
+.code-hologram span:nth-child(14) {
+  top: 51%;
+  right: 25%;
+  animation: code-chip-one 7.4s ease-in-out infinite;
+}
+
+.code-hologram span:nth-child(15) {
+  top: 10%;
+  right: 18%;
+  animation: code-chip-three 5.3s ease-in-out infinite reverse;
+}
+
+.code-hologram span:nth-child(16) {
+  top: 68%;
+  left: 43%;
+  animation: code-chip-two 6.2s ease-in-out infinite reverse;
+}
+
+@keyframes code-hologram-orbit {
+  0%, 100% { transform: rotateZ(-1deg) translateY(0); }
+  50% { transform: rotateZ(1deg) translateY(-8px); }
+}
+
+@keyframes code-chip-one {
+  0%, 100% { transform: translate3d(0, 0, 18px) rotate(-4deg); }
+  50% { transform: translate3d(8px, -16px, 34px) rotate(3deg); }
+}
+
+@keyframes code-chip-two {
+  0%, 100% { transform: translate3d(0, 0, 12px) rotate(4deg); }
+  50% { transform: translate3d(-10px, 14px, 38px) rotate(-3deg); }
+}
+
+@keyframes code-chip-three {
+  0%, 100% { transform: translate3d(0, 0, 8px) rotate(3deg); }
+  50% { transform: translate3d(12px, -8px, 28px) rotate(-5deg); }
+}
+
+@keyframes code-chip-four {
+  0%, 100% { transform: translate3d(0, 0, 10px) rotate(-3deg); }
+  50% { transform: translate3d(-14px, -12px, 32px) rotate(4deg); }
+}
+
+@keyframes code-chip-five {
+  0%, 100% { transform: translate3d(0, 0, 14px) rotate(5deg); }
+  50% { transform: translate3d(-6px, 10px, 30px) rotate(-2deg); }
 }
 
 .portrait-stage::after {
@@ -663,6 +999,11 @@ h3 {
   transform: translateX(-50%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgba(0, 0, 0, 0.94) 74%, rgba(0, 0, 0, 0.52) 86%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgba(0, 0, 0, 0.94) 74%, rgba(0, 0, 0, 0.52) 86%, transparent 100%);
+  transition: filter 240ms ease;
+}
+
+.portrait-stage:hover .about-portrait {
+  filter: drop-shadow(0 26px 28px rgba(13, 110, 253, 0.12));
 }
 
 .speaker-platform {
@@ -753,28 +1094,28 @@ h3 {
   background: rgba(13, 110, 253, 0.28);
   filter: blur(16px);
   transform: scaleX(0.88);
-  animation: portrait-shadow-pulse 3.8s ease-in-out infinite;
+  animation: portrait-shadow-pulse 5.6s ease-in-out infinite;
   transform-origin: center;
 }
 
 @keyframes portrait-vibration-float {
   0%, 100% {
-    transform: translate3d(-50%, 0, 0) rotateX(0deg) rotateZ(0deg);
+    transform: translate3d(calc(-50% + var(--portrait-x)), calc(var(--portrait-y) + 0px), 0) rotateX(var(--portrait-tilt-x)) rotateY(var(--portrait-tilt-y)) rotateZ(0deg);
   }
   18% {
-    transform: translate3d(calc(-50% - 1px), -8px, 8px) rotateX(1deg) rotateZ(-0.25deg);
+    transform: translate3d(calc(-50% + var(--portrait-x) - 1px), calc(var(--portrait-y) - 8px), 8px) rotateX(calc(var(--portrait-tilt-x) + 1deg)) rotateY(var(--portrait-tilt-y)) rotateZ(-0.25deg);
   }
   36% {
-    transform: translate3d(calc(-50% + 1px), -13px, 14px) rotateX(-0.6deg) rotateZ(0.18deg);
+    transform: translate3d(calc(-50% + var(--portrait-x) + 1px), calc(var(--portrait-y) - 13px), 14px) rotateX(calc(var(--portrait-tilt-x) - 0.6deg)) rotateY(var(--portrait-tilt-y)) rotateZ(0.18deg);
   }
   54% {
-    transform: translate3d(calc(-50% - 1px), -8px, 9px) rotateX(0.8deg) rotateZ(-0.12deg);
+    transform: translate3d(calc(-50% + var(--portrait-x) - 1px), calc(var(--portrait-y) - 8px), 9px) rotateX(calc(var(--portrait-tilt-x) + 0.8deg)) rotateY(var(--portrait-tilt-y)) rotateZ(-0.12deg);
   }
   72% {
-    transform: translate3d(calc(-50% + 1px), -4px, 4px) rotateX(-0.4deg) rotateZ(0.2deg);
+    transform: translate3d(calc(-50% + var(--portrait-x) + 1px), calc(var(--portrait-y) - 4px), 4px) rotateX(calc(var(--portrait-tilt-x) - 0.4deg)) rotateY(var(--portrait-tilt-y)) rotateZ(0.2deg);
   }
   86% {
-    transform: translate3d(-50%, -9px, 10px) rotateX(0.5deg) rotateZ(0deg);
+    transform: translate3d(calc(-50% + var(--portrait-x)), calc(var(--portrait-y) - 9px), 10px) rotateX(calc(var(--portrait-tilt-x) + 0.5deg)) rotateY(var(--portrait-tilt-y)) rotateZ(0deg);
   }
 }
 

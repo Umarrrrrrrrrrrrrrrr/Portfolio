@@ -7,6 +7,7 @@ const projects = [
     description:
       'A student collaboration platform with profile matching, group spaces, and clean dashboards for everyday academic workflows.',
     stack: ['React', 'Node', 'MongoDB'],
+    url: 'http://localhost:5176',
   },
   {
     title: 'Insight Board',
@@ -22,6 +23,7 @@ const projects = [
       '',
     stack: [],
     image: '/bioluminescent-neon-neuron.png',
+    url: '?project=notes',
   },
 ]
 
@@ -43,6 +45,57 @@ const stats = [
 ]
 
 function App() {
+  const activeProject = new URLSearchParams(window.location.search).get('project')
+
+  if (activeProject === 'notes') {
+    return (
+      <main className="project-page">
+        <nav className="project-tabs" aria-label="Project tabs">
+          <span className="project-tab active-tab">
+            <span className="tab-dot" />
+            Notes and recited things
+          </span>
+          <a className="new-tab-button" href="?project=notes" target="_blank" rel="noreferrer">
+            +
+          </a>
+          <a className="close-project-button" href="/" aria-label="Close project tab">×</a>
+        </nav>
+
+        <section className="project-page-content">
+          <img
+            className="project-page-image"
+            src="/bioluminescent-neon-neuron.png"
+            alt="Bioluminescent neon neuron"
+          />
+          <div className="project-page-copy">
+            <p className="eyebrow">Note app</p>
+            <h1>Notes and recited things</h1>
+            <p>Capture ideas, organize thoughts, and revisit important notes.</p>
+            <a className="primary-action" href="/">Back to Portfolio</a>
+          </div>
+        </section>
+      </main>
+    )
+  }
+
+  const handlePortraitPointerMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - 0.5
+    const y = (event.clientY - rect.top) / rect.height - 0.5
+
+    event.currentTarget.style.setProperty('--portrait-x', `${x * 10}px`)
+    event.currentTarget.style.setProperty('--portrait-y', `${y * 8}px`)
+    event.currentTarget.style.setProperty('--portrait-tilt-x', `${y * -4}deg`)
+    event.currentTarget.style.setProperty('--portrait-tilt-y', `${x * 5}deg`)
+  }
+
+  const resetPortraitPointer = (event) => {
+    event.currentTarget.style.setProperty('--portrait-x', '0px')
+    event.currentTarget.style.setProperty('--portrait-y', '0px')
+    event.currentTarget.style.setProperty('--portrait-tilt-x', '0deg')
+    event.currentTarget.style.setProperty('--portrait-tilt-y', '0deg')
+  }
+
   return (
     <main className="portfolio-shell">
       <div className="cloudscape" aria-hidden="true">
@@ -156,8 +209,31 @@ function App() {
             I&apos;m a web developer who enjoys building modern, responsive, and
             user-friendly web experiences.
           </p>
-          <div className="portrait-stage">
+          <div
+            className="portrait-stage"
+            onPointerMove={handlePortraitPointerMove}
+            onPointerLeave={resetPortraitPointer}
+          >
             <div className="portrait-shadow" aria-hidden="true" />
+            <div className="code-hologram" aria-hidden="true">
+              <span>&lt;/&gt;</span>
+              <span>{'{ }'}</span>
+              <span>UI</span>
+              <span>JS</span>
+              <span>01</span>
+              <span>const</span>
+              <span>async</span>
+              <span>return</span>
+              <span>map()</span>
+              <span>React</span>
+              <span>.jsx</span>
+              <span>npm</span>
+              <span>useState</span>
+              <span>flex</span>
+              <span>CSS</span>
+              <span>API</span>
+              <span>git</span>
+            </div>
             <div className="speaker-visualizer">
               <span className="speaker-ring speaker-ring-one" aria-hidden="true" />
               <span className="speaker-ring speaker-ring-two" aria-hidden="true" />
@@ -226,6 +302,15 @@ function App() {
             <article
               className={`project-card${project.image ? ' has-project-cover' : ''}`}
               key={`${project.title}-${project.type}`}
+              onClick={project.url ? () => { window.location.href = project.url } : undefined}
+              role={project.url ? 'link' : undefined}
+              tabIndex={project.url ? 0 : undefined}
+              onKeyDown={project.url ? (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  window.location.href = project.url
+                }
+              } : undefined}
             >
               {project.image && (
                 <img
